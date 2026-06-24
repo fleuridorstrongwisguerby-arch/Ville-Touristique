@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Galerie photos de Port-au-Prince, Haïti — paysages, culture et vie quotidienne." />
+  <title>Galerie — Découvrir Port-au-Prince</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌴</text></svg>" />
+  <style>
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 9999;
+      background: rgba(13,27,42,0.97);
+      display: none; align-items: center; justify-content: center;
+      padding: 2rem;
+    }
+    .lightbox.active { display: flex; }
+    .lightbox-img {
+      max-width: 90vw; max-height: 85vh;
+      object-fit: contain; border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+    .lightbox-close {
+      position: absolute; top: 1.5rem; right: 1.5rem;
+      background: var(--coral); color: var(--white); border: none;
+      width: 44px; height: 44px; border-radius: 10px;
+      font-size: 1.2rem; cursor: pointer; display: flex;
+      align-items: center; justify-content: center;
+      transition: var(--transition);
+    }
+    .lightbox-close:hover { background: #d44330; transform: scale(1.1); }
+    .lightbox-caption {
+      position: absolute; bottom: 1.5rem; left: 50%;
+      transform: translateX(-50%);
+      background: rgba(13,27,42,0.85); color: var(--white);
+      padding: 0.6rem 1.25rem; border-radius: 8px;
+      font-size: 0.875rem; white-space: nowrap;
+    }
+    .lightbox-nav {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      background: rgba(255,255,255,0.12); color: var(--white);
+      border: 1.5px solid rgba(255,255,255,0.25); width: 48px; height: 48px;
+      border-radius: 10px; font-size: 1.2rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: var(--transition); backdrop-filter: blur(8px);
+    }
+    .lightbox-nav:hover { background: var(--coral); border-color: var(--coral); }
+    .lightbox-prev { left: 1.5rem; }
+    .lightbox-next { right: 1.5rem; }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon">🌴</div>
+      <span class="logo-text">Port-au-<span>Prince</span></span>
+    </a>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="index.html" class="nav-link">Accueil</a></li>
+      <li><a href="presentation.html" class="nav-link">La Ville</a></li>
+      <li><a href="tourisme.html" class="nav-link">Sites Touristiques</a></li>
+      <li><a href="galerie.html" class="nav-link active">Galerie</a></li>
+      <li><a href="infos.html" class="nav-link">Infos pratiques</a></li>
+      <li><a href="contact.html" class="nav-link nav-cta">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="page-hero">
+    <div class="page-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1519046904884-53103b34b206?w=1600&q=80');"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <div class="page-eyebrow">Photos</div>
+      <h1 class="page-title">Galerie <em>Photos</em></h1>
+      <p class="page-subtitle">Haïti vue à travers l'objectif — paysages, culture et moments de vie</p>
+    </div>
+  </div>
+
+  <!-- GALERIE -->
+  <section style="background:var(--navy);">
+    <div class="container">
+      <div class="fade-in" style="text-align:center; margin-bottom:3rem;">
+        <div class="section-label" style="justify-content:center; color:var(--gold);">Cliquez pour agrandir</div>
+        <h2 class="section-title" style="color:var(--white);">Haïti en <em style="color:var(--coral)">images</em></h2>
+        <p class="section-subtitle" style="color:rgba(255,255,255,0.55); margin:0 auto;">Chaque photo capture l'âme d'une ville qui refuse de se laisser oublier.</p>
+      </div>
+
+      <div class="gallery-grid fade-in" id="galleryGrid">
+
+        <div class="gallery-item col-2 row-2" onclick="openLightbox(0)">
+          <img src="gallerie/vue paranomique.jpg" alt="Vue paranomique">
+          <div class="gallery-caption">Vue panoramique de Port-au-Prince</div>
+        </div>
+
+        <div class="gallery-item" onclick="openLightbox(1)">
+          <img src="gallerie/plage tropical.jpg" alt="Plage tropicale">
+          <div class="gallery-caption">Plage tropicale haïtienne</div>
+        </div>
+
+        <div class="gallery-item" onclick="openLightbox(6)">
+          <img src="image/cote des arcadins.jpg" alt="Arcadins">
+          <div class="gallery-caption">Cotes des Arcadins</div>
+        </div>
+
+        <div class="gallery-item" onclick="openLightbox(2)">
+          <img src="gallerie/couche soleil.jpg" alt="Coucher soleil">
+          <div class="gallery-caption">Coucher de soleil sur la baie</div>
+        </div>
+
+        <div class="gallery-item" onclick="openLightbox(3)">
+          <img src="gallerie/art naif colorer.jpg" alt="Art naif">
+          <div class="gallery-caption">Art naïf haïtien coloré</div>
+        </div>
+
+        <div class="gallery-item col-2" onclick="openLightbox(4)">
+          <img src="gallerie/montagne et nature.jpg" alt="Montagne et nature">
+          <div class="gallery-caption">Montagnes et nature haïtienne</div>
+        </div>
+
+        <div class="gallery-item" onclick="openLightbox(5)">
+          <img src="gallerie/eaux turquoise.jpg" alt="Eaux turquoise">
+          <div class="gallery-caption">Eaux turquoise des Arcadins</div>
+        </div>
+
+        <div class="gallery-item" onclick="openLightbox(6)">
+          <img src="image/mupanah.jpg" alt="Animation">
+          <div class="gallery-caption">Musee</div>
+        </div>
+
+
+        <div class="gallery-item" onclick="openLightbox(6)">
+          <img src="gallerie/animation.jpg" alt="Animation">
+          <div class="gallery-caption">Animation dans les rues</div>
+        </div>
+
+        <div class="gallery-item" onclick="openLightbox(6)">
+          <img src="image/Ibo.jpg" alt="Animation">
+          <div class="gallery-caption">Ibo</div>
+        </div>
+
+        <div class="gallery-item" onclick="openLightbox(7)">
+          <img src="gallerie/quartier petion ville.jpg" alt="Quartier Petion ville">
+          <div class="gallery-caption">Quartier de Pétion-Ville</div>
+        </div>
+
+        <div class="gallery-item" onclick="openLightbox(8)">
+          <img src="gallerie/patrimoine.jpg" alt="Patrimoine">
+          <div class="gallery-caption">Architecture coloniale</div>
+        </div>
+
+        <div class="gallery-item col-2" onclick="openLightbox(9)">
+          <img src="gallerie/Vue en haut.jpg" alt="Vue en Hauteur">
+          <div class="gallery-caption">La ville depuis les hauteurs</div>
+        </div>
+
+        <div class="gallery-item" onclick="openLightbox(10)">
+          <img src="gallerie/musee.jpg" alt="MUPANAH">
+          <div class="gallery-caption">Musée du Panthéon National</div>
+        </div>
+
+        <div class="gallery-item" onclick="openLightbox(11)">
+          <img src="gallerie/fer.jpg" alt="Marché en fer">
+          <div class="gallery-caption">Le vivant Marché en Fer</div>
+        </div>
+        
+
+      </div>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+    <button class="lightbox-nav lightbox-prev" onclick="navigateLightbox(-1)">‹</button>
+    <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+    <button class="lightbox-nav lightbox-next" onclick="navigateLightbox(1)">›</button>
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">Port-au-<span>Prince</span></div>
+          <p>Votre guide touristique officiel pour découvrir la capitale d'Haïti.</p>
+          <div class="social-links">
+            <a href="#" class="social-link">f</a>
+            <a href="#" class="social-link">📷</a>
+            <a href="#" class="social-link">𝕏</a>
+            <a href="#" class="social-link">▶</a>
+          </div>
+        </div>
+        <div class="footer-col"><h4>Explorer</h4><ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="presentation.html">La ville</a></li>
+          <li><a href="tourisme.html">Sites Touristiques</a></li>
+          <li><a href="galerie.html">Galerie</a></li>
+        </ul></div>
+        <div class="footer-col"><h4>Informations</h4><ul>
+          <li><a href="infos.html">Infos pratiques</a></li>
+          <li><a href="infos.html">Transport</a></li>
+          <li><a href="infos.html">Hébergement</a></li>
+          <li><a href="infos.html">Météo</a></li>
+        </ul></div>
+        <div class="footer-col"><h4>Contact</h4><ul>
+          <li><a href="contact.html">Nous écrire</a></li>
+          <li><a href="tel:+50929990000">+509 2999-0000</a></li>
+          <li><a href="mailto:info@visitportauprince.ht">info@visitportauprince.ht</a></li>
+        </ul></div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2024 Découvrir Port-au-Prince. Tous droits réservés.</span>
+        <div style="display:flex;gap:1.5rem;"><a href="#">Confidentialité</a><a href="#">Mentions légales</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+  <script>
+    // Hamburger
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('navMenu');
+    hamburger.addEventListener('click', () => { const o = navMenu.classList.toggle('open'); hamburger.setAttribute('aria-expanded', o); });
+    navMenu.querySelectorAll('.nav-link').forEach(l => l.addEventListener('click', () => { navMenu.classList.remove('open'); hamburger.setAttribute('aria-expanded', false); }));
+    window.addEventListener('scroll', () => { document.getElementById('backToTop').classList.toggle('visible', window.scrollY > 400); }, { passive: true });
+    // Fade-in
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const obs = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } }); }, { threshold: 0.12 });
+    fadeEls.forEach(el => obs.observe(el));
+
+    // Lightbox
+    const images = [
+      { src: 'https://images.unsplash.com/photo-1589553416260-f586c8f1514f?w=1400&q=90', cap: 'Vue panoramique de Port-au-Prince' },
+      { src: 'https://images.unsplash.com/photo-1519046904884-53103b34b206?w=1400&q=90', cap: 'Plage tropicale haïtienne' },
+      { src: 'https://images.unsplash.com/photo-1499678329028-101435549a4e?w=1400&q=90', cap: 'Coucher de soleil sur la baie' },
+      { src: 'https://images.unsplash.com/photo-1547036967-23d11aacaee0?w=1400&q=90', cap: 'Art naïf haïtien coloré' },
+      { src: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1400&q=90', cap: 'Montagnes et nature haïtienne' },
+      { src: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1400&q=90', cap: 'Eaux turquoise des Arcadins' },
+      { src: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1400&q=90', cap: 'Animation dans les rues' },
+      { src: 'https://images.unsplash.com/photo-1580493113011-ad79f792a7f8?w=1400&q=90', cap: 'Quartier de Pétion-Ville' },
+      { src: 'https://images.unsplash.com/photo-1566438480900-0609be27a4be?w=1400&q=90', cap: 'Architecture coloniale' },
+      { src: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=1400&q=90', cap: 'La ville depuis les hauteurs' },
+      { src: 'https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=1400&q=90', cap: 'Musée du Panthéon National' },
+      { src: 'https://images.unsplash.com/photo-1472586662442-3eec04b9dbda?w=1400&q=90', cap: 'Le vivant Marché en Fer' },
+    ];
+    let current = 0;
+    function openLightbox(i) {
+      current = i;
+      document.getElementById('lightboxImg').src = images[i].src;
+      document.getElementById('lightboxCaption').textContent = images[i].cap;
+      document.getElementById('lightbox').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+    function navigateLightbox(dir) {
+      current = (current + dir + images.length) % images.length;
+      openLightbox(current);
+    }
+    document.getElementById('lightbox').addEventListener('click', function(e) {
+      if (e.target === this) closeLightbox();
+    });
+    document.addEventListener('keydown', e => {
+      if (document.getElementById('lightbox').classList.contains('active')) {
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowRight') navigateLightbox(1);
+        if (e.key === 'ArrowLeft') navigateLightbox(-1);
+      }
+    });
+  </script>
+</body>
+</html>
